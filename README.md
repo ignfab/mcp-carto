@@ -79,7 +79,7 @@ Call this tool to open or update the map view.
 | Argument      | Type    | Description                                                                                                    |
 | ------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
 | `title`       | string? | Optional. View title (default: `"Carte IGN"`).                                                                 |
-| `description` | string  | View description.                                                                                              |
+| `description` | string? | Optional. View description.                                                                                    |
 | `background`  | string? | Optional. Base map background. One of: `"plan_ign_v2"` (default) or `"orthophotos"`.                           |
 | `lon`         | number  | Longitude in decimal degrees (WGS84), −180…180                                                                 |
 | `lat`         | number  | Latitude in decimal degrees (WGS84), −90…90                                                                    |
