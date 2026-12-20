@@ -59,12 +59,12 @@ const cspMeta = {
 
 const inputSchema = {
   title: z.string().optional().default("Carte IGN").describe("Titre de la vue (optionnel)"),
-  description: z.string().describe("Description de la vue (optionnel)"),
+  description: z.string().optional().describe("Description de la vue (optionnel)"),
   background: z
     .enum(["plan_ign_v2", "orthophotos"])
     .optional()
     .default("plan_ign_v2")
-    .describe("Fond de carte: plan IGN v2 (carte, plan) ou photographies aeriennes (photo, image, imagerie)"),
+    .describe("Fond de carte: plan IGN v2 (carte, plan) ou photographies aériennes (photo, image, imagerie)"),
   lon: z
     .number()
     .min(-180)
@@ -133,7 +133,7 @@ export function createServer(): McpServer {
     {
       title: "Afficher la carte IGN",
       description: `Affiche une carte interactive OpenLayers avec 
-      un fond de carte WMTS de la Géoplateforme (Plan IGN v2 ou photographies aeriennes), 
+      un fond de carte WMTS de la Géoplateforme (Plan IGN v2 ou photographies aériennes),
       centrée sur longitude, latitude et zoom, 
       et des données à partir d'une URL au format GeoJSON (optionnel).
       `,

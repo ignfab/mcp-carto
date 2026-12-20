@@ -97,4 +97,13 @@ test("MCP app exposes its UI resource and map tool", async (t) => {
   assert.equal(result.structuredContent.zoom, 15);
   assertRecord(result._meta);
   assert.equal(typeof result._meta.viewUUID, "string");
+
+  const resultWithoutDescription = await client.callTool({
+    name: TOOL_NAME,
+    arguments: { lon: 2.2945, lat: 48.8584 },
+  });
+  assert.notEqual(resultWithoutDescription.isError, true);
+  assertRecord(resultWithoutDescription.structuredContent);
+  assert.equal(resultWithoutDescription.structuredContent.description, undefined);
+  assert.ok(!mapTool.inputSchema.required?.includes("description"));
 });
